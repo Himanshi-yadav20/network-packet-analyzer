@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VulnScanner — Web Vulnerability Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo"><i class="fa-solid fa-shield-halved"></i> VulnScanner</div>
+      <div class="nav-tag">By Himanshi Yadav</div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob b1"></div>
+    <div class="hero-blob b2"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> OWASP-Based Scanner</div>
+      <h1>Web Vulnerability<br/><span class="grad">Scanner</span></h1>
+      <p class="hero-sub">Scan any website for open ports, missing security headers, SSL issues, XSS &amp; SQL injection indicators. Get a full downloadable report.</p>
+
+      <div class="scan-box">
+        <div class="scan-input-wrap">
+          <i class="fa-solid fa-globe scan-icon"></i>
+          <input type="text" id="urlInput" placeholder="Enter URL — e.g. https://example.com" autocomplete="off"/>
+        </div>
+        <button id="scanBtn" onclick="startScan()">
+          <i class="fa-solid fa-magnifying-glass"></i> Scan Now
+        </button>
+      </div>
+      <p class="disclaimer"><i class="fa-solid fa-circle-info"></i> For educational purposes only. Only scan websites you own or have permission to test.</p>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results-section" id="resultsSection" style="display:none">
+    <div class="container">
+
+      <!-- Loading -->
+      <div class="loading-wrap" id="loadingWrap">
+        <div class="spinner"></div>
+        <div class="loading-text">Scanning target<span class="dots"></span></div>
+        <div class="loading-steps" id="loadingSteps"></div>
+      </div>
+
+      <!-- Summary Card -->
+      <div class="summary-card" id="summaryCard" style="display:none">
+        <div class="summary-left">
+          <div class="grade-ring" id="gradeRing">
+            <div class="grade-letter" id="gradeLetter">A</div>
+            <div class="grade-label">Security Grade</div>
+          </div>
+        </div>
+        <div class="summary-right">
+          <h2 class="summary-url" id="summaryUrl"></h2>
+          <p class="summary-time" id="summaryTime"></p>
+          <div class="summary-stats" id="summaryStats"></div>
+        </div>
+        <button class="download-btn" id="downloadBtn">
+          <i class="fa-solid fa-file-arrow-down"></i> Download Report
+        </button>
+      </div>
+
+      <!-- Results Grid -->
+      <div class="results-grid" id="resultsGrid"></div>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="container">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">7 Security Checks in Seconds</h2>
+      <div class="checks-grid">
+        <div class="check-item"><div class="ci-icon"><i class="fa-solid fa-lock"></i></div><div><div class="ci-name">HTTPS Check</div><div class="ci-desc">Verifies encrypted connection</div></div></div>
+        <div class="check-item"><div class="ci-icon" style="background:rgba(247,97,142,.12);color:var(--pink)"><i class="fa-solid fa-certificate"></i></div><div><div class="ci-name">SSL Certificate</div><div class="ci-desc">Validity &amp; expiry check</div></div></div>
+        <div class="check-item"><div class="ci-icon" style="background:rgba(247,193,79,.12);color:var(--yellow)"><i class="fa-solid fa-network-wired"></i></div><div><div class="ci-name">Open Ports</div><div class="ci-desc">Scans 11 common ports</div></div></div>
+        <div class="check-item"><div class="ci-icon" style="background:rgba(61,207,142,.12);color:var(--green)"><i class="fa-solid fa-shield"></i></div><div><div class="ci-name">Security Headers</div><div class="ci-desc">6 critical HTTP headers</div></div></div>
+        <div class="check-item"><div class="ci-icon" style="background:rgba(124,106,247,.12);color:var(--purple)"><i class="fa-solid fa-server"></i></div><div><div class="ci-name">Server Info Leak</div><div class="ci-desc">Detects version disclosure</div></div></div>
+        <div class="check-item"><div class="ci-icon" style="background:rgba(247,97,142,.12);color:var(--pink)"><i class="fa-solid fa-code"></i></div><div><div class="ci-name">XSS Indicators</div><div class="ci-desc">Script injection patterns</div></div></div>
+        <div class="check-item"><div class="ci-icon" style="background:rgba(247,193,79,.12);color:var(--yellow)"><i class="fa-solid fa-database"></i></div><div><div class="ci-name">SQL Injection</div><div class="ci-desc">Error-based detection</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <span><i class="fa-solid fa-shield-halved"></i> VulnScanner</span>
+      <span>Built by <strong>Himanshi Yadav</strong> · CSE @ LPU</span>
+      <a href="https://github.com/Himanshi-yadav20" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
